@@ -1,12 +1,15 @@
 {
   "version": "2.0",
-  "lastUpdated": "2026-02-20T07:49:49.400Z",
+  "lastUpdated": "2026-02-20T07:54:25.344Z",
   "activeFeatures": [
     "devlog",
     "contexts",
     "auth",
     "login",
-    "signup"
+    "signup",
+    "posts",
+    "new",
+    "[id]"
   ],
   "primaryFeature": "devlog",
   "features": {
@@ -19,7 +22,7 @@
       "documents": {},
       "timestamps": {
         "started": "2026-02-20T07:48:54.283Z",
-        "lastUpdated": "2026-02-20T07:49:49.400Z"
+        "lastUpdated": "2026-02-20T07:54:25.344Z"
       },
       "lastFile": "/c/Users/jooladen/Desktop/cluade-code2/devlog/src/app/page.tsx"
     },
@@ -74,6 +77,45 @@
         "lastUpdated": "2026-02-20T07:49:33.325Z"
       },
       "lastFile": "/c/Users/jooladen/Desktop/cluade-code2/devlog/src/app/auth/signup/page.tsx"
+    },
+    "posts": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-20T07:53:32.915Z",
+        "lastUpdated": "2026-02-20T07:53:52.957Z"
+      },
+      "lastFile": "/c/Users/jooladen/Desktop/cluade-code2/devlog/src/components/posts/PostForm.tsx"
+    },
+    "new": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-20T07:53:59.734Z",
+        "lastUpdated": "2026-02-20T07:53:59.734Z"
+      },
+      "lastFile": "/c/Users/jooladen/Desktop/cluade-code2/devlog/src/app/posts/new/page.tsx"
+    },
+    "[id]": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-02-20T07:54:14.319Z",
+        "lastUpdated": "2026-02-20T07:54:14.319Z"
+      },
+      "lastFile": "/c/Users/jooladen/Desktop/cluade-code2/devlog/src/app/posts/[id]/page.tsx"
     }
   },
   "pipeline": {
@@ -84,7 +126,7 @@
   "session": {
     "startedAt": "2026-02-20T07:44:13.824Z",
     "onboardingCompleted": false,
-    "lastActivity": "2026-02-20T07:49:49.400Z"
+    "lastActivity": "2026-02-20T07:54:25.344Z"
   },
   "history": [
     {
@@ -131,6 +173,48 @@
     },
     {
       "timestamp": "2026-02-20T07:49:49.400Z",
+      "feature": "devlog",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-20T07:53:26.556Z",
+      "feature": "devlog",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-20T07:53:32.915Z",
+      "feature": "posts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-20T07:53:38.890Z",
+      "feature": "posts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-20T07:53:52.957Z",
+      "feature": "posts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-20T07:53:59.734Z",
+      "feature": "new",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-20T07:54:14.319Z",
+      "feature": "[id]",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-02-20T07:54:25.344Z",
       "feature": "devlog",
       "phase": "do",
       "action": "updated"

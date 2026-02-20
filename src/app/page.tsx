@@ -1,20 +1,34 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { useAuth } from '@/contexts/AuthContext'
+import { bkendPosts, Post } from '@/lib/bkend'
+import PostList from '@/components/posts/PostList'
 
 export default function HomePage() {
-  const { user, isLoading, logout } = useAuth()
+  const { user, token, isLoading: authLoading, logout } = useAuth()
   const router = useRouter()
+  const [posts, setPosts] = useState<Post[]>([])
+  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    if (!isLoading && !user) {
+    if (!authLoading && !user) {
       router.push('/auth/login')
     }
-  }, [user, isLoading, router])
+  }, [user, authLoading, router])
 
-  if (isLoading) {
+  useEffect(() => {
+    if (!token) return
+    bkendPosts
+      .list(token)
+      .then(setPosts)
+      .catch(console.error)
+      .finally(() => setIsLoading(false))
+  }, [token])
+
+  if (authLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gray-50">
         <div className="text-gray-500">로딩 중...</div>
@@ -30,6 +44,12 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
           <h1 className="text-xl font-bold text-indigo-600">devlog</h1>
           <div className="flex items-center gap-4">
+            <Link
+              href="/posts/new"
+              className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-indigo-500"
+            >
+              글 작성
+            </Link>
             <span className="text-sm text-gray-600">{user.email}</span>
             <button
               onClick={logout}
@@ -42,10 +62,17 @@ export default function HomePage() {
       </header>
 
       <main className="mx-auto max-w-4xl px-4 py-8">
-        <div className="rounded-2xl bg-white p-8 text-center shadow-sm">
-          <h2 className="mb-2 text-2xl font-bold text-gray-900">환영합니다!</h2>
-          <p className="text-gray-500">로그인에 성공했습니다. 곧 글 작성 기능이 추가됩니다.</p>
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-gray-900">
+            전체 글 <span className="text-indigo-600">{posts.length}</span>
+          </h2>
         </div>
+
+        {isLoading ? (
+          <div className="py-16 text-center text-gray-500">글 목록 로딩 중...</div>
+        ) : (
+          <PostList posts={posts} />
+        )}
       </main>
     </div>
   )

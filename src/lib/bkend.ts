@@ -75,3 +75,42 @@ export const bkendAuth = {
     })
   },
 }
+
+export interface Post {
+  id: string
+  title: string
+  content: string
+  authorId: string
+  authorEmail: string
+  createdAt: string
+  updatedAt: string
+}
+
+export const bkendPosts = {
+  async list(token: string): Promise<Post[]> {
+    const res = await bkendFetch<{ rows: Post[] }>(
+      '/tables/posts/rows?sort=createdAt:desc',
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    )
+    return res.rows
+  },
+
+  async get(id: string, token: string): Promise<Post> {
+    return bkendFetch<Post>(`/tables/posts/rows/${id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+  },
+
+  async create(
+    data: { title: string; content: string; authorId: string; authorEmail: string },
+    token: string
+  ): Promise<Post> {
+    return bkendFetch<Post>('/tables/posts/rows', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(data),
+    })
+  },
+}
